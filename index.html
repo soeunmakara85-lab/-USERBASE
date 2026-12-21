@@ -7,13 +7,14 @@
   <title>USERBASE — Motion Dashboard</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -23,8 +24,11 @@
       overflow-x: hidden;
     }
 
-    button, input { font: inherit; }
+    button, input {
+      font: inherit;
+    }
 
+    /* SIDEBAR */
     .sidebar {
       width: 255px;
       position: fixed;
@@ -42,7 +46,10 @@
       animation: fadeUp .7s ease both;
     }
 
-    .brand-icon { transition: .4s; }
+    .brand-icon {
+      transition: .4s;
+    }
+
     .brand:hover .brand-icon {
       transform: rotate(-12deg) scale(1.08);
     }
@@ -59,7 +66,8 @@
       transition: .3s ease;
     }
 
-    .nav-link:hover, .nav-link.active {
+    .nav-link:hover,
+    .nav-link.active {
       color: white;
       background: #222;
       transform: translateX(5px);
@@ -69,26 +77,53 @@
       box-shadow: inset 3px 0 white;
     }
 
+    /* PAGE */
     .page-content {
       max-width: 1500px;
       margin: auto;
       padding: 35px;
     }
 
-    .reveal { animation: fadeUp .7s ease both; }
+    .reveal {
+      animation: fadeUp .7s ease both;
+    }
+
     .delay-1 { animation-delay: .1s; }
     .delay-2 { animation-delay: .2s; }
     .delay-3 { animation-delay: .3s; }
     .delay-4 { animation-delay: .4s; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes slideRight {
-      from { opacity: 0; transform: translateX(-30px); }
-      to { opacity: 1; transform: translateX(0); }
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(.94) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     @keyframes pulse {
@@ -96,10 +131,7 @@
       50% { opacity: .35; }
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
+    /* CARDS */
     .stat-card {
       position: relative;
       overflow: hidden;
@@ -127,7 +159,9 @@
       transition: .4s;
     }
 
-    .stat-card:hover::after { transform: scale(1.5); }
+    .stat-card:hover::after {
+      transform: scale(1.5);
+    }
 
     .stat-icon {
       position: relative;
@@ -148,6 +182,7 @@
       transform: rotate(-8deg);
     }
 
+    /* BUTTONS */
     .primary-btn {
       background: #080808;
       color: white;
@@ -161,7 +196,9 @@
       box-shadow: 0 9px 20px #00000020;
     }
 
-    button:active { transform: scale(.97); }
+    button:active {
+      transform: scale(.97);
+    }
 
     button:disabled {
       opacity: .55;
@@ -169,6 +206,7 @@
       transform: none;
     }
 
+    /* TABLE */
     .table-wrap {
       background: white;
       border: 1px solid #e9e9e9;
@@ -181,7 +219,9 @@
       transition: background .2s;
     }
 
-    .table-row:hover { background: #f8f8f8; }
+    .table-row:hover {
+      background: #f8f8f8;
+    }
 
     .avatar {
       width: 42px;
@@ -197,8 +237,11 @@
       transition: .3s;
     }
 
-    .table-row:hover .avatar { transform: rotate(-7deg); }
+    .table-row:hover .avatar {
+      transform: rotate(-7deg);
+    }
 
+    /* INPUT */
     .input-field {
       width: 100%;
       border: 1px solid #dedede;
@@ -216,6 +259,7 @@
       box-shadow: 0 0 0 4px #0000000b;
     }
 
+    /* MODALS */
     .modal {
       display: flex;
       visibility: hidden;
@@ -239,6 +283,7 @@
       transform: translateY(0) scale(1);
     }
 
+    /* TOAST */
     .toast {
       opacity: 0;
       transform: translateY(20px) scale(.95);
@@ -251,8 +296,11 @@
       transform: translateY(0) scale(1);
     }
 
-    .status-dot { animation: pulse 1.5s infinite; }
+    .status-dot {
+      animation: pulse 1.5s infinite;
+    }
 
+    /* LOADING */
     .spinner {
       width: 18px;
       height: 18px;
@@ -262,19 +310,45 @@
       animation: spin .7s linear infinite;
     }
 
-    .mobile-menu { display: none; }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* MOBILE */
+    .mobile-menu {
+      display: none;
+    }
 
     @media (max-width: 900px) {
-      .sidebar { width: 220px; }
-      .main { margin-left: 220px; }
-      .page-content { padding: 25px 18px; }
+      .sidebar {
+        width: 220px;
+      }
+
+      .main {
+        margin-left: 220px;
+      }
+
+      .page-content {
+        padding: 25px 18px;
+      }
     }
 
     @media (max-width: 700px) {
-      .sidebar { display: none; }
-      .main { margin-left: 0; }
-      .page-content { padding: 22px 15px; }
-      .mobile-menu { display: flex; }
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .page-content {
+        padding: 22px 15px;
+      }
+
+      .mobile-menu {
+        display: flex;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -388,6 +462,7 @@
             <p class="text-xs font-semibold text-gray-500">TOTAL USERS</p>
             <div class="stat-icon">♙</div>
           </div>
+
           <h2 id="totalUsers" class="text-4xl font-black mt-6">0</h2>
           <p class="text-[11px] text-gray-400 mt-2">Registered accounts</p>
         </div>
@@ -397,6 +472,7 @@
             <p class="text-xs font-semibold text-gray-500">API STATUS</p>
             <div class="stat-icon">⌘</div>
           </div>
+
           <h2 id="apiCardStatus" class="text-2xl font-black mt-7">Checking</h2>
           <p id="apiDescription" class="text-[11px] text-gray-400 mt-2">
             Connecting to server...
@@ -408,9 +484,11 @@
             <p class="text-xs font-semibold text-gray-500">DATABASE</p>
             <div class="stat-icon">▤</div>
           </div>
+
           <h2 class="text-2xl font-black mt-7">SQLite</h2>
           <p class="text-[11px] text-gray-400 mt-2">FastAPI database</p>
         </div>
+
       </div>
 
       <!-- USER TABLE -->
@@ -467,6 +545,7 @@
           </p>
           <p class="text-[10px] text-gray-400">USERBASE © 2026</p>
         </div>
+
       </section>
 
       <footer class="text-center text-[10px] text-gray-400 mt-8">
@@ -563,7 +642,7 @@
 
   <script>
     // =========================================
-    // API CONFIGURATION
+    // API CONFIG
     // =========================================
 
     const API_URL = "http://127.0.0.1:8000/users/";
@@ -694,6 +773,7 @@
         }
 
         users = data;
+
         setApiStatus(true);
 
         document.getElementById("totalUsers").textContent = users.length;
@@ -704,6 +784,7 @@
         console.error("LOAD ERROR:", error);
 
         setApiStatus(false);
+
         users = [];
 
         document.getElementById("totalUsers").textContent = "0";
@@ -826,6 +907,7 @@
 
     function openCreateModal() {
       editUserId = null;
+
       userForm.reset();
 
       document.getElementById("modalTitle").textContent = "Create User";
@@ -875,7 +957,7 @@
 
 
     // =========================================
-    // CREATE / UPDATE USER
+    // CREATE / UPDATE
     // =========================================
 
     userForm.addEventListener("submit", async event => {
@@ -939,7 +1021,7 @@
 
       } finally {
         button.disabled = false;
-        button.textContent = editUserId === null ? "Create User" : "Save Changes";
+        button.textContent = "Create User";
       }
     });
 
@@ -992,6 +1074,7 @@
         }
 
         closeDeleteModal();
+
         showToast("User deleted successfully");
 
         await loadUsers();
